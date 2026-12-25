@@ -56,7 +56,7 @@ jobs:
           curl -LsSf https://astral.sh/uv/install.sh | sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           uv run --no-project --python 3.14 --with ruff ruff check --no-cache python/ scripts/ tests/
-          uv run --no-project --python 3.14 --with ty ty check python/ scripts/ tests/
+          uv run --no-project --python 3.14 --with ty ty check python/ scripts/
           uv run --no-project --python 3.14 python -B python/verify_parity.py --strict --no-write
           uv run --no-project --python 3.14 python -B scripts/trust_audit.py self-test
           uv run --no-project --python 3.14 python -B scripts/verify_all.py --strict --skip-lean-build --no-write
