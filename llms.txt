@@ -1,6 +1,7 @@
 # EcocCert-Frontier (`v1.0.0`)
 
 > Pure-Init Lean 4.37.0 formal verification and stdlib-only exact-rational Python verifier for ECOC Certified Robustness (`arXiv:2612.21457`, Liu et al., Dec 2026); first flagship consuming `ConstellationCore v1.7.0` Pillar 13 `RatInterval` (`7/13` pillars).
+> DOI (v1.0.0): https://doi.org/10.5281/zenodo.25642358 (Concept 25642357)
 
 ## Formalization (`lean/`)
 - [SecuritySpec.lean](lean/EcocCert/Spec/SecuritySpec.lean): Tier-1 zero-import pure-`Prop` specs `EC01`–`EC10` (`22` LOC, `0.6405%` owned).

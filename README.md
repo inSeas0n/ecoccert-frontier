@@ -17,7 +17,7 @@
 [![Palomar 5-Kernel](https://img.shields.io/badge/Palomar-5%2F5%20KERNEL__PARANOID-6D28D9)](comparator.json)
 [![Golden Parity 128/128](https://img.shields.io/badge/Parity-128%2F128%20(r%3D1.0)-0D7A44)](artifacts/parity_receipt.json)
 [![Dual-TCB 0.6405%](https://img.shields.io/badge/Tier--1%20TCB-0.6405%25%20ex--vendor-C5221F)](docs/TRUSTED_BASE.md)
-[![License: MIT / CC0 / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%7C%20CC0--1.0%20%7C%20CC--BY--4.0-465366)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25642358.svg)](https://doi.org/10.5281/zenodo.25642358)
 
 `EcocCert-Frontier` (`#94`) is a Pure-`Init` Lean `4.37.0` (`0` Mathlib, `0 sorry`, `0 Classical.choice`, `0 Quot.sound`) formal verification and stdlib-only Python exact-rational / outward-interval reference engine for **Error-Correcting Output Codes (ECOC) Certified Robustness**, grounded in Liu, Alpcan, Leckie, and Erfani ([`arXiv:2612.21457`](https://arxiv.org/abs/2612.21457), Dec 2026).
 

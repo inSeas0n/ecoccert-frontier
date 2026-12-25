@@ -4,6 +4,14 @@ type: software
 title: "EcocCert-Frontier: Pure-Init Lean 4.37.0 Verification of Certified Robustness for Error-Correcting Output Codes (arXiv:2612.21457)"
 version: "1.0.0"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25642358"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25642358"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25642357"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - "MIT"
   - "CC0-1.0"
