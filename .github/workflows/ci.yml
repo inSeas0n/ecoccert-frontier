@@ -1,0 +1,63 @@
+name: EcocCert-Frontier CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  verify-lean-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify 100% LF line endings and SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-files -z | xargs -0 grep -lU $'\r'; then
+            echo "CRLF detected in tracked files" >&2
+            exit 1
+          fi
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Install elan and Lean 4.37.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init Lean 4.37.0 tower and replay 128 golden vectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake exe emit_golden_vectors --stdout | diff -u ../artifacts/golden_vectors.json -
+
+      - name: Install uv and run exact Python parity, lint, typecheck, and pytest
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          uv run --no-project --python 3.14 --with ruff ruff check --no-cache python/ scripts/ tests/
+          uv run --no-project --python 3.14 --with ty ty check python/ scripts/ tests/
+          uv run --no-project --python 3.14 python -B python/verify_parity.py --strict --no-write
+          uv run --no-project --python 3.14 python -B scripts/trust_audit.py self-test
+          uv run --no-project --python 3.14 python -B scripts/verify_all.py --strict --skip-lean-build --no-write
+          uv run --no-project --python 3.14 --with pytest pytest tests/ -v -p no:cacheprovider

@@ -1,0 +1,19 @@
+# EcocCert-Frontier (`v1.0.0`)
+
+> Pure-Init Lean 4.37.0 formal verification and stdlib-only exact-rational Python verifier for ECOC Certified Robustness (`arXiv:2612.21457`, Liu et al., Dec 2026); first flagship consuming `ConstellationCore v1.7.0` Pillar 13 `RatInterval` (`7/13` pillars).
+
+## Formalization (`lean/`)
+- [SecuritySpec.lean](lean/EcocCert/Spec/SecuritySpec.lean): Tier-1 zero-import pure-`Prop` specs `EC01`–`EC10` (`22` LOC, `0.6405%` owned).
+- [IntervalMargin.lean](lean/EcocCert/Spec/IntervalMargin.lean): Pillar P1 `RatInterval` + zero-axiom `RatQ.mkNorm` + outward IEEE-754 gate (`EC01`, `EC07`).
+- [HardDecoding.lean](lean/EcocCert/Spec/HardDecoding.lean): Pillar P2 ECOC-HD Hamming, `R_hard = r_{(t+1)}`, and One-Hot (`EC02`, `EC03`, `EC06`).
+- [SoftDecoding.lean](lean/EcocCert/Spec/SoftDecoding.lean): Pillar P3 ECOC-SD `RatInterval` soft margin & soft-over-hard dominance (`EC04`, `EC05`).
+- [CodeMatrix.lean](lean/EcocCert/Spec/CodeMatrix.lean): Pillar P4 `PairwiseWitness` separation + Hadamard-7/8, BCH-(7,4,3), One-Hot-4 (`EC08`).
+- [Compositional.lean](lean/EcocCert/Proofs/Compositional.lean): Pillar P5 `LinAlg.dotIntList` bridge, 4-pillar safety (`EC09`), Dual-TCB (`EC10`), crown.
+- [BugInjection/All.lean](lean/EcocCert/BugInjection/All.lean): `8/8` constructive `BugCert` disproofs (`W1`–`W8`) + `8/8` failing `lean/neg/neg_*.lean`.
+- [Challenge.lean](lean/Challenge.lean) & [VerifyAxioms.lean](lean/VerifyAxioms.lean): `34` Palomar pins & `73/73` project theorems (`21 []` + `52 [propext]`).
+
+## Engine, Audits & Docs
+- [ecoc_cert.py](python/ecoc_cert.py) & [verify_parity.py](python/verify_parity.py): Stdlib `Fraction`/`nextafter` engine matching `128/128` vectors (`r = 1.0`, `0.0` drift).
+- [channel1_ecoc_audit.py](scripts/channel1_ecoc_audit.py): Read-only (`?mode=ro`, `0` writes) ECOC radius amplification & FP mirage audit.
+- [trust_audit.py](scripts/trust_audit.py) & [verify_all.py](scripts/verify_all.py): AST Dual-TCB (`0`-LOC delta vs `rc`, `12/12` self-tests) & verifier.
+- [REPORT.md](docs/REPORT.md), [TRUSTED_BASE.md](docs/TRUSTED_BASE.md), [formalization.yaml](formalization.yaml), [comparator.json](comparator.json).

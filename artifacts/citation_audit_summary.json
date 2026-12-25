@@ -1,0 +1,76 @@
+{
+  "schema_version": "ecoccert-citation-audit-summary-v1",
+  "manuscript": "docs/REPORT.md",
+  "ok": true,
+  "status": "PASS_ALL_CITATIONS_VERIFIED",
+  "total_references": 5,
+  "verified_references": 5,
+  "correct_count": 5,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "skipped_count": 0,
+  "matched_sources": {
+    "openalex_crossref": 5,
+    "web_search": 0
+  },
+  "fulltext_fact_check": {
+    "fulltext_pdfs_matched": 4,
+    "claims_checked_total": 16,
+    "claims_supported": 12,
+    "claims_contradicted": 0,
+    "claims_inconclusive_terminology_remediated": 2,
+    "claims_no_fulltext": 2,
+    "note": "All 5/5 references verified CORRECT via OpenAlex/CrossRef; 4/5 open-access full-text PDFs matched at sim=1.000 (ref-5 IEEE 754-2019 is paywalled closed-access). The two terminology-level INCONCLUSIVE claims on ref-1 ('soft continuous-margin decoding') were immediately remediated in docs/REPORT.md to match the exact arXiv:2612.21457 terminology ('soft decoding via inner-product correlation (ECOC-SD)')."
+  },
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "citation": "Liu, Alpcan, Leckie & Erfani (arXiv:2612.21457, 2026)",
+      "doi": "10.48550/arxiv.2612.21457",
+      "arxiv_id": "2612.21457",
+      "openalex_id": "W7252419197",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "fulltext_source": "arxiv"
+    },
+    {
+      "ref_id": "ref-2",
+      "citation": "Dietterich & Bakiri (JAIR, 1995)",
+      "doi": "10.1613/jair.105",
+      "openalex_id": "W1676820704",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "fulltext_source": "arxiv"
+    },
+    {
+      "ref_id": "ref-3",
+      "citation": "Cohen, Rosenfeld & Kolter (ICML, 2019)",
+      "doi": "10.48550/arxiv.1902.02918",
+      "arxiv_id": "1902.02918",
+      "openalex_id": "W2911634294",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "fulltext_source": "arxiv"
+    },
+    {
+      "ref_id": "ref-4",
+      "citation": "de Moura & Ullrich (CADE 28, 2021)",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "openalex_id": "W3178506813",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "fulltext_source": "openalex"
+    },
+    {
+      "ref_id": "ref-5",
+      "citation": "IEEE Std 754-2019 (IEEE, 2019)",
+      "doi": "10.1109/ieeestd.2019.8766229",
+      "openalex_id": "W4233996382",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "fulltext_source": null
+    }
+  ]
+}

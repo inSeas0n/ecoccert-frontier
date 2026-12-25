@@ -1,0 +1,79 @@
+{
+  "schema_version": "ecoccert.channel1_audit.v1",
+  "repo": "ecoccert-frontier",
+  "read_only": true,
+  "external_writes": 0,
+  "sqlite_audit": {
+    "mode": "synthetic_deterministic",
+    "external_db_opened": false,
+    "external_writes": 0
+  },
+  "codebook_radius_amplification": [
+    {
+      "codebook": "OneHot-4",
+      "num_classes": 4,
+      "code_length": 4,
+      "d_min": 2,
+      "flip_budget_t": 0,
+      "matrix_valid": true,
+      "r_onehot_baseline": "1/10",
+      "r_hard_certified": "1/10",
+      "radius_amplification_ratio": 1.0,
+      "order_stat_probe_certified": true
+    },
+    {
+      "codebook": "BCH-7-4-3",
+      "num_classes": 4,
+      "code_length": 7,
+      "d_min": 3,
+      "flip_budget_t": 1,
+      "matrix_valid": true,
+      "r_onehot_baseline": "1/10",
+      "r_hard_certified": "1/4",
+      "radius_amplification_ratio": 2.5,
+      "order_stat_probe_certified": true
+    },
+    {
+      "codebook": "Hadamard-7",
+      "num_classes": 4,
+      "code_length": 7,
+      "d_min": 4,
+      "flip_budget_t": 1,
+      "matrix_valid": true,
+      "r_onehot_baseline": "1/10",
+      "r_hard_certified": "1/4",
+      "radius_amplification_ratio": 2.5,
+      "order_stat_probe_certified": true
+    },
+    {
+      "codebook": "Hadamard-8",
+      "num_classes": 8,
+      "code_length": 8,
+      "d_min": 4,
+      "flip_budget_t": 1,
+      "matrix_valid": true,
+      "r_onehot_baseline": "2/25",
+      "r_hard_certified": "6/25",
+      "radius_amplification_ratio": 3.0,
+      "order_stat_probe_certified": true
+    }
+  ],
+  "soft_over_hard_hadamard7_probe": {
+    "d_min": 4,
+    "hard_flip_budget_t": 1,
+    "disagree_coord_count": 4,
+    "weak_or_flipped_bits": 2,
+    "soft_margin_lo": "11/10",
+    "soft_margin_hi": "2",
+    "hard_decoding_certifies": false,
+    "soft_decoding_certifies": true,
+    "soft_strictly_dominates_hard": true
+  },
+  "outward_ieee754_gate": {
+    "mirage_1_2000_vs_1_1000_rejected": true,
+    "ulp4_widened_0_5_accepted": true,
+    "ulp4_interval_width_positive": true
+  },
+  "status": "PASS",
+  "deterministic_receipt_sha256": "197ded8d2eca73a07a21e65cb9f4eda77963b57b5f4492cc67391c5531317b6d"
+}

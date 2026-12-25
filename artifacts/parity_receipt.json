@@ -1,0 +1,23 @@
+{
+  "schema_version": "ecoccert.parity.v1",
+  "repo": "ecoccert-frontier",
+  "vectors_sha256": "af46dc36c6ce50231646dea9890664cb3ea54c56405c936d272805bd2a05af6a",
+  "total_vectors": 128,
+  "matched_vectors": 128,
+  "accept_vectors": 64,
+  "reject_vectors": 64,
+  "per_invariant_counts": {
+    "EC01": 16,
+    "EC02": 16,
+    "EC03": 16,
+    "EC04": 16,
+    "EC05": 16,
+    "EC06": 16,
+    "EC07": 16,
+    "EC08": 16
+  },
+  "pearson_r": 1.0,
+  "max_abs_drift": 0.0,
+  "mismatches": [],
+  "status": "PASS"
+}

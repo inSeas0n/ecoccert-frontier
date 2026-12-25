@@ -1,0 +1,84 @@
+{
+  "schema_version": "ecoccert.verify_all.v1",
+  "repo": "ecoccert-frontier",
+  "status": "PASS",
+  "checks": {
+    "vendor_core_v170_pin": true,
+    "lake_build": true,
+    "axioms_strict_propext": true,
+    "golden_vectors_128_parity": true,
+    "neg_controls_8_of_8": true,
+    "dual_tcb_and_12_self_tests": true,
+    "comparator_hash_and_parity": true,
+    "channel1_ro_ecoc_audit": true,
+    "utf8_lf_and_leak_hygiene": true
+  },
+  "metrics": {
+    "core_version": "1.7.0",
+    "core_sha256": "f1261bfb6b39d71161e673a1c447171d803416b15adb33073d1473a6ceac169b",
+    "verify_axioms_pins": 73,
+    "verify_axioms_zero": 21,
+    "verify_axioms_propext": 52,
+    "challenge_pins": 34,
+    "challenge_zero": 10,
+    "challenge_propext": 24,
+    "golden_vectors_matched": 128,
+    "golden_vectors_total": 128,
+    "pearson_r": 1.0,
+    "max_abs_drift": 0.0,
+    "neg_controls_rejected": 8,
+    "tier1_owned_percent": 0.6405,
+    "tier1_full_percent": 0.267,
+    "self_tests_passed": 12,
+    "comparator_hash": "9ebc3df158a64bbc2b5259d6561414bbd89258a8f09a717efdd4bf65a5a6d7ea",
+    "channel1_receipt_sha256": "197ded8d2eca73a07a21e65cb9f4eda77963b57b5f4492cc67391c5531317b6d"
+  },
+  "hygiene_details": {
+    "crlf_files": [],
+    "bom_files": [],
+    "host_leak_files": [],
+    "forbidden_label_files": []
+  },
+  "neg_controls": [
+    {
+      "file": "neg_01_inward_padding.lean",
+      "rc": 1,
+      "genuine_refutation": true
+    },
+    {
+      "file": "neg_02_hard_tie.lean",
+      "rc": 1,
+      "genuine_refutation": true
+    },
+    {
+      "file": "neg_03_order_stat_exceeded.lean",
+      "rc": 1,
+      "genuine_refutation": true
+    },
+    {
+      "file": "neg_04_soft_neg_lower.lean",
+      "rc": 1,
+      "genuine_refutation": true
+    },
+    {
+      "file": "neg_05_hard_only_fails.lean",
+      "rc": 1,
+      "genuine_refutation": true
+    },
+    {
+      "file": "neg_06_onehot_no_flip.lean",
+      "rc": 1,
+      "genuine_refutation": true
+    },
+    {
+      "file": "neg_07_unpadded_fp_trap.lean",
+      "rc": 1,
+      "genuine_refutation": true
+    },
+    {
+      "file": "neg_08_duplicate_codeword.lean",
+      "rc": 1,
+      "genuine_refutation": true
+    }
+  ]
+}

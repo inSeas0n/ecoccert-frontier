@@ -1,0 +1,47 @@
+{
+  "title": "EcocCert-Frontier: Pure-Init Lean 4.37.0 Verification of Certified Robustness for Error-Correcting Output Codes (arXiv:2612.21457)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) formal verification and stdlib-only Python exact-rational / outward-interval reference engine for Shijie Liu, Tansu Alpcan, Christopher Leckie, and Sarah Erfani (<code>arXiv:2612.21457</code>), <em>Correcting Errors, Correctly: Certified Robustness for Error-Correcting Output Codes</em>. First Frontier flagship consuming verbatim vendored <code>ConstellationCore v1.7.0</code> Pillar 13 <code>RatInterval</code> and zero-axiom <code>RatQ.mkNorm</code> across <strong>7/13</strong> shared pillars (<code>RatQ</code>, <code>RatInterval</code>, <code>LinAlg</code>, <code>CertComb</code>, <code>WireJson</code>, <code>PairwiseWitness</code>, <code>BugCert</code>; 34 canon refs, 0 duplicates, <code>PIN_VERIFIED</code>).</p><p>Across 17 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (16 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 51/51 Lake jobs), the campaign certifies Pillars <code>P1</code>–<code>P5</code> (<code>EC01</code>–<code>EC10</code>): <strong>73/73</strong> project-owned public theorems (<strong>21</strong> zero-axiom <code>[]</code>, <strong>52</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>), <strong>8/8</strong> universal clean-safety proofs &amp; constructive <code>BugCert</code> mutant disproofs (<code>W1</code>–<code>W8</code>), <strong>10</strong> anonymous headline examples with <strong>34</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>8/8</strong> lowercase failing negative controls under <code>lean/neg/</code>, <strong>128/128</strong> Lean-emitted balanced golden vectors verified bit-for-bit against <code>python/ecoc_cert.py</code> (<code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>), a strictly read-only Channel-1 ECOC calibration audit, and an Anti-Goodhart Dual-TCB Tier-1 boundary of <strong>0.6405%</strong> (22 / 3,435 project-owned LOC excluding 4,806 stripped LOC vendored canon; 8,241 full-repo LOC, full-repo ratio 0.2670%, 0-LOC delta vs. <code>rc trust-audit boundary</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Lean proofs, negative controls, golden-vector parity checks, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by the authors of <code>arXiv:2612.21457</code>, The University of Melbourne, Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or Kaggle. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "error-correcting output codes",
+    "ECOC",
+    "certified robustness",
+    "interval arithmetic",
+    "Lean 4",
+    "formal verification",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25640207",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.21457",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
